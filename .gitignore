@@ -1,0 +1,16 @@
+# Rahasia: jangan pernah masuk repo
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Cache indeks vektor (dibangun ulang otomatis)
+.cache/
+faiss_index/
+
+# Riwayat percakapan pengguna
+data/percakapan/

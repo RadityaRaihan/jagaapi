@@ -1,0 +1,19 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#C8340F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#EDF2EC"
+textColor = "#14261F"
+borderColor = "#C9D5CC"
+linkColor = "#1C5C48"
+baseRadius = "3px"
+font = "Overpass:https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap, sans-serif"
+
+[theme.sidebar]
+backgroundColor = "#12352B"
+secondaryBackgroundColor = "#1B463A"
+textColor = "#EAF2EC"
+borderColor = "#3A6355"

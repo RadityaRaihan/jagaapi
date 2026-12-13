@@ -1,0 +1,243 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster Si Jaga Api</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block">
+<style>
+/*
+  Poster A3, satu keluarga huruf (Plus Jakarta Sans) dan satu skala ukuran:
+  judul 52pt, subjudul 17pt, judul bagian 17pt, isi 11.8pt, keterangan 9.8pt.
+  Grid tiga kolom dengan margin 15mm dan jarak kolom 10mm di seluruh halaman.
+*/
+:root {
+  --malam: #12293B;
+  --malam-teks: #B7C6CF;
+  --bara: #E4531B;
+  --panas: #F5B83D;
+  --daun: #3D8A62;
+  --tinta: #1C2830;
+  --redup: #56646C;
+  --garis: #D5DBD8;
+  --panel: #F2F4F1;
+  --m: 15mm;
+  --j: 10mm;
+}
+@page { size: 297mm 420mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  width: 297mm; height: 420mm; overflow: hidden; display: flex; flex-direction: column;
+  font-family: "Plus Jakarta Sans", Arial, sans-serif; font-size: 11.6pt; line-height: 1.42; word-spacing: .06em;
+  color: var(--tinta); background: #fff;
+}
+b { font-weight: 700; }
+h2 {
+  font-size: 17pt; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; color: var(--malam);
+  padding-top: 2.4mm; border-top: .7mm solid var(--malam); margin-bottom: 2.6mm;
+}
+p + p { margin-top: 1.8mm; }
+ul, ol { padding-left: 5mm; }
+li { padding-left: .6mm; }
+li + li { margin-top: 1mm; }
+li::marker { color: var(--bara); font-weight: 700; }
+.ket { font-size: 9.8pt; line-height: 1.35; color: var(--redup); }
+
+/* Kepala */
+.kepala {
+  background: var(--malam); color: #fff; padding: 11mm var(--m) 8mm;
+  display: grid; grid-template-columns: 108mm 1fr; column-gap: var(--j); align-items: end;
+}
+h1 { font-size: 52pt; font-weight: 800; line-height: 1; letter-spacing: -.025em; white-space: nowrap; }
+.sub { margin-top: 3.5mm; font-size: 17pt; font-weight: 500; line-height: 1.25; color: var(--panas); }
+.identitas { margin-top: 7mm; padding-top: 3.5mm; border-top: .3mm solid #3A5466; font-size: 10.5pt; line-height: 1.45; color: var(--malam-teks); }
+.identitas b { color: #fff; font-weight: 600; }
+.citra svg { display: block; width: 100%; height: auto; }
+.citra svg path { fill: #2A4E5C; }
+.citra p { margin-top: 3mm; font-size: 10.2pt; line-height: 1.4; color: var(--malam-teks); }
+.citra p b { color: var(--panas); font-weight: 700; }
+
+/* Isi */
+.isi {
+  flex: 1; min-height: 0; padding: 7mm var(--m) 6mm;
+  display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--j); row-gap: 6mm;
+  grid-template-rows: auto auto auto 1fr;
+}
+.dua { grid-column: span 2; }
+.fitur { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--j); align-items: start; }
+.bagan { width: 100%; height: auto; display: block; margin-top: 1mm; }
+.bagan text { font-family: "Plus Jakarta Sans", Arial, sans-serif; fill: var(--tinta); }
+.layar { margin-top: .6mm; border: .3mm solid var(--garis); overflow: hidden; position: relative; height: 45mm; }
+.layar img { position: absolute; width: 100%; left: 0; top: -32mm; }
+.layar + .ket { margin-top: 1.5mm; }
+
+/* Hasil */
+.hasil-blok { grid-column: span 2; background: var(--panel); padding: 0 7mm 6mm; align-self: stretch; }
+.hasil-blok h2 { border-top-color: var(--bara); }
+.hasil { display: grid; grid-template-columns: 50mm 1fr; column-gap: 8mm; align-items: start; }
+.besar { font-size: 56pt; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: var(--malam); }
+.besar + p { font-weight: 600; margin-top: 1mm; }
+.hasil .ket { margin-top: 1.2mm; }
+.angka { margin-top: 4mm; padding-top: 3mm; border-top: .3mm solid var(--garis); }
+.angka p { font-size: 10.6pt; line-height: 1.4; }
+.angka p + p { margin-top: 2mm; }
+table { width: 100%; border-collapse: collapse; font-size: 10.8pt; }
+td { padding: 1.5mm 0; border-bottom: .25mm solid var(--garis); line-height: 1.2; vertical-align: middle; }
+tr:first-child td { border-top: .25mm solid var(--garis); }
+td small { display: block; font-size: 8.8pt; color: var(--redup); margin-top: .3mm; }
+td.kotak { white-space: nowrap; width: 24mm; }
+td.kotak i { display: inline-block; width: 5mm; height: 5mm; margin-right: 1.2mm; vertical-align: middle; border-radius: .6mm; }
+.ya { background: var(--daun); }
+.tidak { border: .7mm solid var(--bara); }
+td.n { text-align: right; white-space: nowrap; font-weight: 600; width: 18mm; }
+.legenda { margin-top: 2.4mm; font-size: 9.2pt; color: var(--redup); }
+.legenda i { display: inline-block; width: 3.4mm; height: 3.4mm; margin: 0 1mm -.5mm 0; border-radius: .4mm; }
+.legenda .tidak { border-width: .55mm; }
+.legenda span + span { margin-left: 4mm; }
+.simpul { align-self: stretch; }
+.simpul p { font-size: 12.2pt; }
+
+.kaki {
+  flex: none; background: var(--malam); color: var(--malam-teks); padding: 4.5mm var(--m);
+  display: flex; justify-content: space-between; align-items: center; gap: 10mm; font-size: 10.2pt;
+}
+.kaki b { color: #fff; font-size: 14pt; font-weight: 700; white-space: nowrap; }
+.kaki b em { font-style: normal; color: var(--panas); }
+</style>
+</head>
+<body>
+
+<header class="kepala">
+  <div>
+    <h1>Si Jaga Api</h1>
+    <p class="sub">Chatbot pemantau kebakaran hutan dan lahan di Indonesia</p>
+    <p class="identitas"><b>Muhammad Satrio Pratama, Raditya Raihan</b><br>Kelompok Ryodit Icikiwir, UAS Sains Data 2026<br>UIN Sunan Gunung Djati Bandung</p>
+  </div>
+  <div class="citra">
+    @@PETA@@
+    <p><b>@@JUMLAH@@ titik panas</b> terdeteksi satelit NASA dalam 24 jam, data per @@WAKTU@@. Satu kotak mewakili sekitar 33 km; makin terang, makin banyak titiknya.</p>
+  </div>
+</header>
+
+<main class="isi">
+  <section>
+    <h2>Latar belakang</h2>
+    <p>Data titik panas sudah terbuka untuk umum, tetapi tampil sebagai peta dan tabel teknis. Warga sulit membacanya dan sering mengira setiap titik panas pasti kebakaran. Panduan asap dan nomor lapor pun tersebar di banyak situs.</p>
+  </section>
+  <section>
+    <h2>Tujuan</h2>
+    <p>Menyediakan informasi titik panas terbaru yang mudah dipahami, lengkap dengan panduan keselamatan, pelaporan, dan pencegahan dalam satu chatbot.</p>
+  </section>
+  <section>
+    <h2>Domain dan pengguna</h2>
+    <p><b>Domain:</b> kebakaran hutan dan lahan (karhutla) di Indonesia.</p>
+    <p><b>Pengguna:</b> warga di provinsi rawan karhutla, relawan Masyarakat Peduli Api, serta pelajar dan mahasiswa.</p>
+  </section>
+
+  <section class="dua">
+    <h2>Arsitektur sistem</h2>
+    <svg class="bagan" viewBox="0 0 900 318" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12293B"/></marker></defs>
+      <g fill="none" stroke="#12293B" stroke-width="2.2" marker-end="url(#p)">
+        <path d="M148 145H182" marker-start="url(#p)"/>
+        <path d="M392 120H410V47H432"/><path d="M392 145H432"/><path d="M392 170H410V243H432"/>
+        <path d="M640 47H668"/><path d="M640 145H668"/><path d="M640 243H668"/>
+      </g>
+      <path d="M287 224V262" stroke="#E4531B" stroke-width="2.2" fill="none" stroke-dasharray="6 5"/>
+      <g>
+        <rect x="0" y="95" width="148" height="100" rx="6" fill="#F2F4F1" stroke="#D5DBD8" stroke-width="1.5"/>
+        <text x="74" y="138" text-anchor="middle" font-size="21" font-weight="700">Pengguna</text>
+        <text x="74" y="164" text-anchor="middle" font-size="16" style="fill:#56646C">chat Streamlit</text>
+        <rect x="184" y="66" width="208" height="158" rx="6" fill="#12293B"/>
+        <text x="288" y="111" text-anchor="middle" font-size="22" font-weight="700" style="fill:#fff">Agen Gemini</text>
+        <text x="288" y="139" text-anchor="middle" font-size="16" style="fill:#B7C6CF">LangChain memilih tool,</text>
+        <text x="288" y="162" text-anchor="middle" font-size="16" style="fill:#B7C6CF">lalu menyusun jawaban</text>
+        <text x="288" y="185" text-anchor="middle" font-size="16" style="fill:#B7C6CF">beserta sumbernya</text>
+        <text x="288" y="285" text-anchor="middle" font-size="16" font-weight="700" style="fill:#C2410C">Jawaban tanpa data dibuang</text>
+        <text x="288" y="306" text-anchor="middle" font-size="16" style="fill:#C2410C">agar bot tidak mengarang</text>
+      </g>
+      <g fill="#F2F4F1" stroke="#D5DBD8" stroke-width="1.5"><rect x="434" y="8" width="206" height="78" rx="6"/><rect x="434" y="106" width="206" height="78" rx="6"/><rect x="434" y="204" width="206" height="78" rx="6"/></g>
+      <g text-anchor="middle">
+        <text x="537" y="43" font-size="18" font-weight="700">Cek titik panas</text><text x="537" y="67" font-size="15" style="fill:#56646C">provinsi, kota, radius</text>
+        <text x="537" y="141" font-size="18" font-weight="700">Cari pengetahuan</text><text x="537" y="165" font-size="15" style="fill:#56646C">RAG, vektor FAISS</text>
+        <text x="537" y="239" font-size="18" font-weight="700">Buka peta</text><text x="537" y="263" font-size="15" style="fill:#56646C">sesuai percakapan</text>
+      </g>
+      <g font-size="16">
+        <text x="680" y="36" font-weight="700">NASA FIRMS</text><text x="680" y="58" style="fill:#56646C">satelit NOAA-20, NOAA-21</text><text x="680" y="80" style="fill:#56646C">dan batas wilayah BIG</text>
+        <text x="680" y="132" font-weight="700">@@POTONGAN@@ potongan dokumen</text><text x="680" y="154" style="fill:#56646C">cadangan saat kuota habis:</text><text x="680" y="176" style="fill:#56646C">pencarian kata kunci</text>
+        <text x="680" y="239" font-weight="700">Peta interaktif pydeck</text><text x="680" y="261" style="fill:#56646C">dengan tiga filter</text>
+      </g>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Metode: CRISP-DM</h2>
+    <ol>
+      <li><b>Memahami masalah:</b> kebutuhan warga dan empat indikator keberhasilan.</li>
+      <li><b>Memahami data:</b> data satelit dan dokumen resmi.</li>
+      <li><b>Menyiapkan data:</b> peta wilayah, waktu lokal, teks per topik.</li>
+      <li><b>Membangun:</b> RAG dan function calling di atas kode awal Multazam.</li>
+      <li><b>Menguji:</b> 16 kasus dalam enam kategori.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Sumber data</h2>
+    <ul>
+      <li><b>Titik panas:</b> NASA FIRMS (VIIRS)</li>
+      <li><b>Wilayah:</b> Badan Informasi Geospasial dan GeoNames</li>
+      <li><b>Asap dan ISPU:</b> Kementerian Kesehatan, Permen LHK 14/2020</li>
+      <li><b>Kontak lapor:</b> Kementerian Kehutanan, situs BPBD</li>
+      <li><b>Aturan:</b> UU 32/2009 dan UU 1/2026</li>
+    </ul>
+  </section>
+
+  <section class="dua">
+    <h2>Fitur utama</h2>
+    <div class="fitur">
+      <ul>
+        <li>Tanya titik panas per provinsi, kota, atau radius</li>
+        <li>Peta near-realtime dengan filter</li>
+        <li>Panduan asap, pelaporan, pencegahan, dan sanksi</li>
+        <li>Mengingat konteks percakapan</li>
+        <li>Sumber dan kontak darurat di setiap jawaban</li>
+      </ul>
+      <div>
+        <div class="layar"><img src="layar_chat.png" alt="Tampilan chat Si Jaga Api"></div>
+        <p class="ket">Jawaban memuat jumlah, lokasi, waktu, dan sumber.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hasil-blok">
+    <h2>Hasil pengujian</h2>
+    <div class="hasil">
+      <div>
+        <p class="besar">@@LOLOS@@/@@KASUS@@</p>
+        <p>kasus sesuai harapan</p>
+        <p class="ket">@@CATATAN_HASIL@@</p>
+        <div class="angka">
+          <p><b>10 dari 10</b> perbandingan jumlah titik panas sama dengan unduhan NASA.</p>
+          <p><b>@@RATA_DETIK@@ detik</b> rata-rata waktu jawab; @@CEPAT@@ jawaban di bawah 10 detik.</p>
+        </div>
+      </div>
+      <div>
+        <table>@@BARIS_HASIL@@</table>
+        <p class="legenda"><span><i class="ya"></i>sesuai harapan</span><span><i class="tidak"></i>belum sesuai</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="simpul">
+    <h2>Kesimpulan</h2>
+    <p>Si Jaga Api mengubah data satelit yang teknis menjadi jawaban sehari-hari yang bersumber. Angkanya cocok dengan NASA, dan bot mengakui saat tidak punya data.</p>
+    <p><b>Keterbatasan:</b> jawaban Gemini bisa berbeda tiap kali, data satelit punya jeda, dan kuota API gratis terbatas.</p>
+  </section>
+</main>
+
+<footer class="kaki">
+  <span>Si Jaga Api adalah sumber informasi dan edukasi, bukan sistem peringatan dini resmi.</span>
+  <b>Lihat api? Menjauh, lalu hubungi <em>112</em></b>
+</footer>
+</body>
+</html>
