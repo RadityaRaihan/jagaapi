@@ -114,7 +114,8 @@ def segarkan_pita(tempat, besar: bool) -> None:
 def tampilkan_darurat() -> None:
     posko, wa = config.TELEPON_POSKO, config.WA_POSKO
     st.html(
-        '<div class="darurat">Lihat api? Menjauh, lalu hubungi<a class="nomor" href="tel:112">112</a>'
+        '<div class="darurat"><div class="atas"><span>Lihat api? Menjauh, lalu hubungi</span>'
+        '<a class="nomor" href="tel:112">112</a></div>'
         '<div class="posko">Posko Karhutla Kemenhut<br>'
         f'<a href="tel:{posko.replace("-", "")}">{posko}</a><br>'
         f'<a href="https://wa.me/62{wa.replace("-", "")[1:]}">WhatsApp {wa}</a></div></div>'
