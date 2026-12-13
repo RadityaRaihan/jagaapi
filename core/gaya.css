@@ -102,3 +102,24 @@ button:focus-visible, a:focus-visible { outline: 3px solid #FF8A63; outline-offs
 .st-key-riwayat button:hover { background: #1B463A; color: #fff; }
 .st-key-riwayat [class*="st-key-aktif_"] button { background: #2A5A4B; color: #fff; }
 .st-key-riwayat [class*="st-key-aktif_"] button p { font-weight: 600; }
+
+/* Sidebar: percakapan di atas, kontak darurat dan status menempel di bawah */
+[data-testid="stSidebarUserContent"] { min-height: calc(100vh - 4.5rem); display: flex; flex-direction: column; padding-bottom: 1.25rem; }
+[data-testid="stSidebarUserContent"] > div { flex: 1; display: flex; flex-direction: column; }
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] { flex: 1; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-bawah) { margin-top: auto; flex: 0 0 auto; }
+.st-key-bawah { flex: 0 0 auto !important; padding-top: 18px; gap: 12px; }
+.st-key-bawah .status { padding: 10px 2px 2px; }
+.st-key-baru button { min-height: 44px; background: #EAF2EC; border: 0; color: #12352B; font-weight: 700; }
+.st-key-baru button p { font-weight: 700; }
+.st-key-baru button:hover { background: #fff; color: #12352B; }
+.judul-riwayat { display: flex; align-items: center; gap: 8px; margin: 10px 2px -4px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #9DB8AA; }
+.judul-riwayat span { padding: 0 7px; border-radius: 9px; background: #1B463A; font-size: 12px; font-weight: 600; color: #CFE0D5; }
+.st-key-riwayat { max-height: 42vh; overflow-y: auto; padding-right: 2px; }
+.st-key-riwayat button { border-left: 3px solid transparent; border-radius: 4px; }
+.st-key-riwayat button [data-testid="stIconMaterial"] { color: #7FA595; font-size: 18px; }
+.st-key-riwayat [class*="st-key-aktif_"] button { border-left-color: #FF8A63; }
+.st-key-riwayat [class*="st-key-aktif_"] button [data-testid="stIconMaterial"] { color: #FF8A63; }
+.st-key-hapus button { min-height: 30px; padding: 2px 8px; border: 0; background: none; color: #9DB8AA; }
+.st-key-hapus button p { font-size: 13.5px; }
+.st-key-hapus button:hover { background: none; color: #FF8A63; }

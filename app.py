@@ -77,37 +77,39 @@ def hapus_percakapan() -> None:
 
 
 def tampilkan_daftar_percakapan() -> None:
-    st.button("Percakapan baru", icon=":material/add:", width="stretch", key="baru", on_click=percakapan_baru)
-    if st.session_state["riwayat"]:
-        st.button("Hapus percakapan ini", icon=":material/delete:", width="stretch", on_click=hapus_percakapan)
+    st.button("Percakapan baru", icon=":material/edit_square:", width="stretch", key="baru", on_click=percakapan_baru)
     daftar, aktif = st.session_state["daftar"], st.session_state["id_aktif"]
     if not daftar:
         return
-    st.markdown("**Riwayat**")
+    st.html(f'<div class="judul-riwayat">Riwayat <span>{len(daftar)}</span></div>')
     with st.container(key="riwayat"):
         for id_ in percakapan.urutkan(daftar):
             st.button(
                 daftar[id_]["judul"],
                 key=f"{'aktif' if id_ == aktif else 'lain'}_{id_}",
+                icon=":material/chat_bubble_outline:",
                 width="stretch",
                 on_click=buka_percakapan,
                 args=(id_,),
                 help=daftar[id_]["diubah"].replace("T", " ")[:16],
             )
+    if st.session_state["riwayat"]:
+        st.button("Hapus percakapan ini", icon=":material/delete:", key="hapus", on_click=hapus_percakapan)
 
 
 def tampilkan_sidebar():
-    """Kontak darurat, status, dan identitas.
+    """Daftar percakapan di atas; kontak darurat, status, dan identitas di bawah.
 
     Mengembalikan tempat untuk daftar percakapan dan status koneksi. Keduanya diisi
     di akhir halaman agar percakapan yang baru dijawab langsung masuk daftar.
     """
     with st.sidebar:
-        tampilkan_darurat()
         tempat_riwayat = st.empty()
-        status = st.empty()
-        st.caption("Sumber informasi dan edukasi, **bukan** sistem peringatan dini resmi.")
-        st.caption(f"Kelompok {config.KELOMPOK}: {', '.join(config.ANGGOTA)}. {config.INSTITUSI}.")
+        with st.container(key="bawah"):
+            tampilkan_darurat()
+            status = st.empty()
+            st.caption("Sumber informasi dan edukasi, **bukan** sistem peringatan dini resmi.")
+            st.caption(f"Kelompok {config.KELOMPOK}: {', '.join(config.ANGGOTA)}. {config.INSTITUSI}.")
         st.html(percakapan.skrip_cookie(st.session_state["kode"]), unsafe_allow_javascript=True)
     return tempat_riwayat, status
 
