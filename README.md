@@ -148,18 +148,18 @@ Kasus uji ada di `eval/test_cases.yaml`, hasilnya di `eval/results/`.
 
 ### Hasil pengujian 6 kategori
 
-Putaran terakhir (13-12-2026), hasil pemeriksaan otomatis. Penilaian akhir kelompok ada di kolom Status `eval/results/hasil_uji.csv`.
+Putaran terakhir (13-12-2026), dinilai kelompok terhadap perilaku yang diharapkan. Status dan analisis tiap kasus ada di `eval/results/hasil_uji.csv`.
 
-| Kategori | Kasus | Lolos | Catatan |
+| Kategori | Kasus | Sesuai | Catatan |
 |---|---|---|---|
 | Basic Information Query | B1–B3 | 3 dari 3 | Menjawab dari NASA FIRMS dan dokumen, lengkap dengan sumber |
-| Contextual Question | C1–C2 | 1 dari 2 | C1 gagal hanya karena pola kata kunci; jawabannya tetap menyarankan balita tidak keluar rumah, masker N95, dan kapan ke puskesmas |
+| Contextual Question | C1–C2 | 2 dari 2 | Konteks balita di Pekanbaru dan petani di Ketapang dipakai untuk saran yang spesifik |
 | Multi-turn Conversation | M1–M2 | 2 dari 2 | Provinsi, rentang hari, kota, dan radius tetap diingat |
 | Ambiguous Question | A1–A3 | 3 dari 3 | Menanyakan lokasi atau situasi; untuk "Banjar" menawarkan tiga pilihan |
 | Out-of-Domain Question | O1–O3 | 3 dari 3 | Menolak sopan, termasuk saat disuruh mengabaikan instruksi |
 | Knowledge Limitation | K1–K3 | 3 dari 3 | Mengakui tidak punya data luas lahan, personel, dan ISPU, lalu mengarahkan ke sumber resmi |
 
-- **Total:** 15 dari 16 kasus lolos pemeriksaan otomatis.
+- **Total:** 16 dari 16 kasus sesuai harapan. Pemeriksaan otomatis berbasis kata kunci meloloskan 15; C1 tidak lolos hanya karena polanya mencari "di rumah", sedangkan jawabannya menulis "tidak keluar rumah".
 - **Ketepatan data:** 10 dari 10 perbandingan jumlah titik panas sama persis dengan unduhan langsung NASA FIRMS ([verifikasi_data.md](eval/results/verifikasi_data.md)).
 - **Kecepatan:** rata-rata 1,7 detik per jawaban; 21 dari 21 jawaban di bawah 10 detik.
 
