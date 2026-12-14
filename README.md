@@ -6,7 +6,7 @@ Chatbot informasi kebakaran hutan dan lahan (karhutla) di Indonesia. Pengguna be
 
 > Aplikasi ini sumber informasi dan edukasi, **bukan** sistem peringatan dini resmi. Dalam keadaan darurat, hubungi 112.
 
-**Aplikasi daring:** _belum di-deploy_ (lihat [Deploy](#deploy-ke-streamlit-community-cloud))
+**Aplikasi daring:** <https://si-jaga-api.streamlit.app>
 
 ## Berkas pengumpulan UAS
 
