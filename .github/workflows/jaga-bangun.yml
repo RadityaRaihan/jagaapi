@@ -1,0 +1,55 @@
+# Membuka aplikasi Streamlit secara berkala supaya tidak tertidur.
+# Aplikasi gratis di Streamlit Community Cloud tidur setelah sekitar 12 jam
+# tanpa pengunjung; workflow ini membukanya tiap 6 jam dan, kalau sedang tidur,
+# menekan tombol untuk membangunkannya. Tidak memakai secret apa pun.
+name: Jaga aplikasi tetap bangun
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # tiap 6 jam, menit ke-17 (UTC)
+  workflow_dispatch:          # bisa dijalankan manual dari tab Actions
+
+permissions:
+  contents: read
+
+jobs:
+  bangunkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL_APLIKASI: https://si-jaga-api.streamlit.app
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Buka aplikasi
+        shell: python
+        run: |
+          import os
+          from playwright.sync_api import sync_playwright
+
+          url = os.environ["URL_APLIKASI"]
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+              page.wait_for_timeout(10_000)
+
+              tombol = page.get_by_role("button", name="get this app back up")
+              if tombol.count() > 0:
+                  print("Aplikasi sedang tidur, membangunkan...")
+                  tombol.first.click()
+                  page.wait_for_timeout(90_000)
+              else:
+                  print("Aplikasi sudah bangun.")
+
+              # Halaman aplikasi Streamlit ada di dalam iframe; cek judulnya muncul.
+              teks = " ".join(f.content() for f in page.frames)
+              print("Judul aplikasi terlihat:", "Si Jaga Api" in teks)
+              browser.close()
