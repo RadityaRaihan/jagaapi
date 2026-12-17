@@ -14,7 +14,6 @@ Chatbot informasi kebakaran hutan dan lahan (karhutla) di Indonesia. Pengguna be
 |---|---|
 | Source code | Repositori ini (cara menjalankan ada di bawah) |
 | Poster ilmiah A3 | [docs/poster/Poster_Si_Jaga_Api_A3.pdf](docs/poster/Poster_Si_Jaga_Api_A3.pdf) |
-| Naskah video pengujian | [docs/NASKAH_VIDEO.md](docs/NASKAH_VIDEO.md) |
 | Hasil pengujian 6 kategori | [eval/results/hasil_uji.md](eval/results/hasil_uji.md) dan `hasil_uji.csv` |
 | Analisis kode starter | [docs/BASELINE.md](docs/BASELINE.md) |
 
